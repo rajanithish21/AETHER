@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AÉTHER — Premium boutique luxury collection. Handcrafted in Florence, Italy. Discover our curated archetypes tailored for the modern nomad.">
+  <title>AÉTHER — The Curated Collection</title>
+  <!-- Google Fonts for Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+  <!-- Three.js Library for 3D Animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- Premium Floating Header -->
+  <header id="main-header">
+    <div class="header-container">
+      <a href="#" id="nav-logo" class="logo">AÉTHER</a>
+      
+      <nav id="main-navigation" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a href="#hero-section" id="nav-link-home">Home</a></li>
+          <li><a href="#collection-grid-section" id="nav-link-collection">Collection</a></li>
+          <li><a href="#product-section" id="nav-link-showcase">Showcase</a></li>
+          <li><a href="#specifications-section" id="nav-link-details">Atelier</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Manual Theme Toggle -->
+        <button id="theme-toggle" class="icon-button" aria-label="Toggle visual theme">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+        
+        <!-- Shopping Bag -->
+        <button id="btn-header-bag" class="icon-button bag-button" aria-label="Open Shopping Bag">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+          <span id="bag-count" class="bag-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Section 1: Hero Section (Full Viewport Layout with Three.js Canvas Backdrop) -->
+    <section id="hero-section" class="hero">
+      <canvas id="hero-canvas"></canvas>
+      <div class="hero-bg-overlay"></div>
+      <div class="hero-content">
+        <span class="hero-subtitle">ESTABLISHED 2026</span>
+        <h1 class="hero-title">Sculpted for the Modern Nomad</h1>
+        <p class="hero-description">An immersive harmony of raw architectural structures, mechanical precision, and Italian heritage. Interactive 3D visual art rendered in real-time.</p>
+        <div class="hero-actions-container">
+          <a href="#collection-grid-section" id="btn-hero-explore" class="btn-primary-alt">View the Curation</a>
+        </div>
+      </div>
+      <a href="#collection-grid-section" id="scroll-indicator" class="scroll-down" aria-label="Scroll to curated collection">
+        <span class="scroll-text">Discover</span>
+        <div class="scroll-line"></div>
+      </a>
+    </section>
+
+    <!-- Enhanced Section: Curated Product Collection Grid -->
+    <section id="collection-grid-section" class="collection-grid">
+      <div class="section-container">
+        <div class="collection-header">
+          <span class="collection-subtitle">THE COLLECTION</span>
+          <h2 class="collection-title">Signature Archetypes</h2>
+          <p class="collection-desc">Individually numbered runs crafted end-to-end using heritage techniques and high-grade materials.</p>
+        </div>
+
+        <div class="products-grid">
+          <!-- Product Card 1 -->
+          <div class="product-card" id="card-holdall">
+            <div class="card-image-wrapper">
+              <img src="assets/product_shot.png" alt="The Archetype Holdall" class="card-image" loading="lazy">
+            </div>
+            <div class="card-details">
+              <span class="card-tag">Atelier Limited Run</span>
+              <h3 class="card-title">The Archetype Holdall</h3>
+              <span class="card-price">$895</span>
+              <button type="button" class="btn-card-action" id="btn-view-holdall" data-product="holdall">View Details</button>
+            </div>
+          </div>
+          
+          <!-- Product Card 2 -->
+          <div class="product-card" id="card-chronograph">
+            <div class="card-image-wrapper">
+              <img src="assets/watch_shot.png" alt="The Meridian Chronograph" class="card-image" loading="lazy">
+            </div>
+            <div class="card-details">
+              <span class="card-tag">Horology Curation</span>
+              <h3 class="card-title">The Meridian Chronograph</h3>
+              <span class="card-price">$1,250</span>
+              <button type="button" class="btn-card-action" id="btn-view-chronograph" data-product="chronograph">View Details</button>
+            </div>
+          </div>
+          
+          <!-- Product Card 3 -->
+          <div class="product-card" id="card-cardholder">
+            <div class="card-image-wrapper">
+              <img src="assets/wallet_shot.png" alt="The Monolith Cardholder" class="card-image" loading="lazy">
+            </div>
+            <div class="card-details">
+              <span class="card-tag">Accessories Series</span>
+              <h3 class="card-title">The Monolith Cardholder</h3>
+              <span class="card-price">$195</span>
+              <button type="button" class="btn-card-action" id="btn-view-cardholder" data-product="cardholder">View Details</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Product Split Section (50/50 Screen Layout) -->
+    <section id="product-section" class="product-split">
+      <div class="split-container">
+        <!-- Left Side: Image Frame Container -->
+        <div class="product-gallery">
+          <div class="gallery-wrapper">
+            <div class="image-frame" id="product-image-container">
+              <img src="assets/product_shot.png" alt="AÉTHER Archetype Holdall in Matte Black calfskin leather" class="product-image" loading="lazy">
+            </div>
+            <div class="gallery-caption">
+              <span>Florence Atelier Workshop</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Details & Interactivity -->
+        <div class="product-info">
+          <div class="info-header">
+            <span class="info-tag">Atelier Limited Run</span>
+            <h2 class="product-name" id="product-title">The Archetype Holdall</h2>
+            <div class="product-price">$895</div>
+          </div>
+
+          <div class="product-intro">
+            <p>
+              Conceived as the singular vessel required for short-haul journeys, the Archetype Holdall combines the structural integrity of full-grain French calfskin with a minimalist sculptural silhouette.
+            </p>
+            <p class="secondary-text">
+              Each piece is individually numbered and hand-finished by master artisans in our Florence atelier. Featuring solid brass dual-direction zippers and a water-resistant canvas lining.
+            </p>
+          </div>
+
+          <!-- Sizing Selection Flex-Buttons -->
+          <div class="size-selection-container">
+            <div class="selection-label-row">
+              <span class="selection-label">Select Option</span>
+              <span id="selected-size-display" class="selected-value">Standard (45L)</span>
+            </div>
+            <div class="size-buttons-flex" role="group" aria-label="Select Product Options">
+              <button type="button" class="btn-size" id="btn-size-cabin" data-size="Cabin (35L)">
+                <span class="size-name">Cabin</span>
+                <span class="size-volume">35L</span>
+              </button>
+              <button type="button" class="btn-size active" id="btn-size-standard" data-size="Standard (45L)">
+                <span class="size-name">Standard</span>
+                <span class="size-volume">45L</span>
+              </button>
+              <button type="button" class="btn-size" id="btn-size-grand" data-size="Grand (55L)">
+                <span class="size-name">Grand</span>
+                <span class="size-volume">55L</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Add to Bag CTA Button -->
+          <div class="action-container">
+            <button type="button" id="btn-add-to-bag" class="btn-primary">
+              <span class="btn-text">Add to Bag</span>
+              <svg class="loading-spinner" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Feature Details (4-Column Horizontal Specifications Strip) -->
+    <section id="specifications-section" class="specifications">
+      <div class="section-container">
+        <div class="specs-header">
+          <span class="specs-subtitle">Material Integrity</span>
+          <h2 class="specs-title">Technical Specifications</h2>
+        </div>
+        
+        <ul class="specs-grid" id="technical-spec-list">
+          <li class="spec-item">
+            <div class="spec-number">01</div>
+            <h3 class="spec-heading">Calfskin Shell</h3>
+            <p class="spec-description">Full-grain French calfskin tanned with organic barks to develop a rich, personal patina over time.</p>
+          </li>
+          <li class="spec-item">
+            <div class="spec-number">02</div>
+            <h3 class="spec-heading">Solid Brass</h3>
+            <p class="spec-description">Custom sand-cast solid brass hardware, manually polished and plated with a satin-matte protective finish.</p>
+          </li>
+          <li class="spec-item">
+            <div class="spec-number">03</div>
+            <h3 class="spec-heading">Italian Origin</h3>
+            <p class="spec-description">Crafted end-to-end at our family-owned partner workshop in Florence, employing generations of heritage leather techniques.</p>
+          </li>
+          <li class="spec-item">
+            <div class="spec-number">04</div>
+            <h3 class="spec-heading">Dimensions</h3>
+            <p class="spec-description">Standard 45L: 52 x 29 x 26 cm. Meets international carry-on requirements for all major premium airlines.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sliding Shopping Bag Cart Sidebar -->
+  <div id="cart-sidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h3 class="cart-title">Shopping Bag (<span id="cart-total-count">0</span>)</h3>
+      <button id="btn-close-cart" class="btn-close-cart" aria-label="Close Shopping Bag">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    
+    <div id="cart-items-container" class="cart-items-container">
+      <div class="empty-cart-message">Your shopping bag is empty.</div>
+    </div>
+    
+    <div class="cart-footer">
+      <div class="cart-subtotal-row">
+        <span class="subtotal-label">Subtotal</span>
+        <span id="cart-subtotal-price" class="subtotal-amount">$0.00</span>
+      </div>
+      <p class="cart-footer-note">Complimentary global atelier shipping applied.</p>
+      <button id="btn-checkout" class="btn-checkout btn-primary">
+        <span class="btn-text">Proceed to Checkout</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Cart Overlay Background Dimmer -->
+  <div id="cart-overlay" class="cart-overlay"></div>
+
+  <!-- Premium Minimalist Footer -->
+  <footer id="main-footer">
+    <div class="footer-container">
+      <div class="footer-brand-section">
+        <h2 class="footer-logo">AÉTHER</h2>
+        <p class="footer-tagline">Architectural aesthetics, crafted for the refined wanderer.</p>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4 class="footer-heading">Newsletter Subscription</h4>
+        <form id="newsletter-form" class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing to AÉTHER updates.');">
+          <label for="newsletter-email" class="visually-hidden">Email Address</label>
+          <input type="email" id="newsletter-email" placeholder="Enter your email" required aria-required="true">
+          <button type="submit" id="btn-newsletter-submit" aria-label="Subscribe to newsletter">Submit</button>
+        </form>
+      </div>
+
+      <div class="footer-links">
+        <h4 class="footer-heading">Inquiries</h4>
+        <ul class="footer-nav">
+          <li><a href="#" id="footer-link-support">Atelier Support</a></li>
+          <li><a href="#" id="footer-link-shipping">Bespoke Shipping</a></li>
+          <li><a href="#" id="footer-link-stockists">Global Salons</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="footer-bottom-container">
+        <span>&copy; 2026 AÉTHER S.p.A. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="#" id="footer-link-privacy">Privacy Policy</a>
+          <a href="#" id="footer-link-terms">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    /* ==========================================================================
+       1. Theme Toggle System
+       ========================================================================== */
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const savedTheme = localStorage.getItem('aether-theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    
+    function setTheme(theme) {
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
+        localStorage.setItem('aether-theme', 'dark');
+      } else if (theme === 'light') {
+        document.documentElement.classList.add('light');
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('aether-theme', 'light');
+      } else {
+        document.documentElement.classList.remove('light', 'dark');
+        localStorage.removeItem('aether-theme');
+      }
+    }
+    
+    if (savedTheme) {
+      setTheme(savedTheme);
+    }
+    
+    themeToggleBtn.addEventListener('click', () => {
+      let isDark = document.documentElement.classList.contains('dark');
+      if (!isDark && !document.documentElement.classList.contains('light')) {
+        isDark = prefersDark.matches;
+      }
+      setTheme(isDark ? 'light' : 'dark');
+    });
+
+    /* ==========================================================================
+       2. Three.js Real-time 3D Sculpture Animation
+       ========================================================================== */
+    if (window.THREE) {
+      const canvas = document.getElementById('hero-canvas');
+      const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      
+      const scene = new THREE.Scene();
+      
+      // Camera Setup
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = 24;
+      
+      // Luxury Sculptural Geometry (Torus Knot)
+      const geometry = new THREE.TorusKnotGeometry(4.2, 1.3, 160, 20);
+      
+      // High metalness/satin-smooth reflective material
+      const material = new THREE.MeshStandardMaterial({
+        color: 0x8C7D70, // Warm Taupe
+        metalness: 0.9,
+        roughness: 0.18,
+        flatShading: false
+      });
+      
+      const sculpture = new THREE.Mesh(geometry, material);
+      scene.add(sculpture);
+      
+      // Lights
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.3);
+      scene.add(ambientLight);
+      
+      // Interactive Point Light (follows user mouse cursor)
+      const mouseLight = new THREE.PointLight(0xffffff, 2.5, 40);
+      mouseLight.position.set(0, 0, 10);
+      scene.add(mouseLight);
+      
+      // Static secondary point light for dimensional warm glow
+      const staticWarmLight = new THREE.PointLight(0xd9ab7e, 1.8, 30);
+      staticWarmLight.position.set(-15, 10, 5);
+      scene.add(staticWarmLight);
+
+      // Light pointing from top right to create highlights
+      const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+      directionalLight.position.set(10, 15, 10);
+      scene.add(directionalLight);
+      
+      // Resize Handler
+      function resize() {
+        const width = canvas.parentElement.clientWidth;
+        const height = canvas.parentElement.clientHeight;
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(width, height);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+      
+      // Mouse Parallax & Light shine coordinates
+      let mouseX = 0;
+      let mouseY = 0;
+      let targetX = 0;
+      let targetY = 0;
+      
+      document.addEventListener('mousemove', (event) => {
+        const rect = canvas.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+        const y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+        
+        // Dynamic lighting shines on hover
+        mouseLight.position.x = x * 15;
+        mouseLight.position.y = y * 15;
+        
+        // Subtly update rotate targets
+        targetX = x * 0.4;
+        targetY = y * 0.4;
+      });
+      
+      // Animation Loop
+      function animate() {
+        requestAnimationFrame(animate);
+        
+        // Standard slow elegant rotation
+        sculpture.rotation.x += 0.0035;
+        sculpture.rotation.y += 0.0045;
+        
+        // Smooth mouse move damping (lerping)
+        mouseX += (targetX - mouseX) * 0.05;
+        mouseY += (targetY - mouseY) * 0.05;
+        
+        sculpture.position.x = mouseX * 2.5;
+        sculpture.position.y = mouseY * 2.5;
+        
+        renderer.render(scene, camera);
+      }
+      animate();
+    }
+
+    /* ==========================================================================
+       3. Dynamic Multi-Product Swapping Catalog
+       ========================================================================== */
+    const productsData = {
+      'holdall': {
+        id: 'holdall',
+        name: 'The Archetype Holdall',
+        category: 'Atelier Limited Run',
+        price: 895,
+        image: 'assets/product_shot.png',
+        intro: 'Conceived as the singular vessel required for short-haul journeys, the Archetype Holdall combines the structural integrity of full-grain French calfskin with a minimalist sculptural silhouette.',
+        secondary: 'Each piece is individually numbered and hand-finished by master artisans in our Florence atelier. Featuring solid brass dual-direction zippers and a water-resistant canvas lining.',
+        sizes: ['Cabin (35L)', 'Standard (45L)', 'Grand (55L)'],
+        dimensionsMap: {
+          'Cabin (35L)': 'Cabin 35L: 45 x 28 x 22 cm. Fits comfortably under typical regional aircraft seats.',
+          'Standard (45L)': 'Standard 45L: 52 x 29 x 26 cm. Meets international carry-on requirements for all major premium airlines.',
+          'Grand (55L)': 'Grand 55L: 60 x 32 x 28 cm. Tailored for week-long excursions. Requires overhead cabin storage.'
+        }
+      },
+      'chronograph': {
+        id: 'chronograph',
+        name: 'The Meridian Chronograph',
+        category: 'Horology Curation',
+        price: 1250,
+        image: 'assets/watch_shot.png',
+        intro: 'A precision-engineered timepiece forged from grade 5 aerospace titanium. Minimalist dial styling paired with an automatic mechanical movement visible through a sapphire exhibition caseback.',
+        secondary: 'Individually calibrated and tested in Geneva. Outfitted with a vegetable-tanned charcoal calfskin strap and a scratch-resistant satin bezel.',
+        sizes: ['38mm Dial', '41mm Dial', '44mm Dial'],
+        dimensionsMap: {
+          '38mm Dial': '38mm Dial: Ideal for elegant, understated sizing. 11.5mm thickness, 45mm lug-to-lug width.',
+          '41mm Dial': '41mm Dial: The classical proportion. 12.0mm thickness, 48mm lug-to-lug width.',
+          '44mm Dial': '44mm Dial: Bold presence. 12.5mm thickness, 51.5mm lug-to-lug width.'
+        }
+      },
+      'cardholder': {
+        id: 'cardholder',
+        name: 'The Monolith Cardholder',
+        category: 'Accessories Series',
+        price: 195,
+        image: 'assets/wallet_shot.png',
+        intro: 'An ultra-slim, RFID-blocking cardholder sculpted from a solid block of aircraft-grade anodized aluminum and wrapped in textured French saffiano leather.',
+        secondary: 'Features a spring-loaded quick-access card ejection mechanism that fans out cards at the slide of a trigger. Hand-burnished edges for maximum durability.',
+        sizes: ['Slim (4 Cards)', 'Standard (8 Cards)'],
+        dimensionsMap: {
+          'Slim (4 Cards)': 'Slim 4 Cards: Holds up to 4 embossed cards or 6 flat cards. Dynamic eject trigger.',
+          'Standard (8 Cards)': 'Standard 8 Cards: Dual-chamber layout. Holds up to 8 cards and has a dedicated cash strap.'
+        }
+      }
+    };
+
+    let currentProduct = productsData['holdall'];
+    let selectedSize = 'Standard (45L)';
+
+    function selectProduct(key) {
+      currentProduct = productsData[key];
+      
+      // Update showcase texts
+      document.getElementById('product-title').textContent = currentProduct.name;
+      document.querySelector('.product-price').textContent = `$${currentProduct.price}`;
+      document.querySelector('.product-intro p:nth-child(1)').textContent = currentProduct.intro;
+      document.querySelector('.product-intro p:nth-child(2)').textContent = currentProduct.secondary;
+      
+      // Update image
+      const imgEl = document.querySelector('.product-image');
+      imgEl.src = currentProduct.image;
+      imgEl.alt = `${currentProduct.name} in boutique e-commerce display`;
+      
+      // Update category tag
+      document.querySelector('.info-tag').textContent = currentProduct.category;
+      
+      // Re-populate Size/Option selector buttons
+      const sizeContainer = document.querySelector('.size-buttons-flex');
+      sizeContainer.innerHTML = '';
+      
+      currentProduct.sizes.forEach((size, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `btn-size${idx === 1 || (currentProduct.sizes.length === 2 && idx === 0) ? ' active' : ''}`;
+        
+        let sizeName = size.split(' ')[0];
+        let sizeDetails = size.includes('(') ? size.substring(size.indexOf('(') + 1, size.indexOf(')')) : size.split(' ')[1] || '';
+        
+        btn.innerHTML = `
+          <span class="size-name">${sizeName}</span>
+          <span class="size-volume">${sizeDetails}</span>
+        `;
+        btn.setAttribute('data-size', size);
+        btn.id = `btn-size-${currentProduct.id}-${sizeName.toLowerCase()}`;
+        
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.btn-size').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedSize = size;
+          document.getElementById('selected-size-display').textContent = size;
+          
+          // Update spec details description on-the-fly
+          const specDimensions = document.querySelector('#technical-spec-list li:nth-child(4) .spec-description');
+          if (currentProduct.dimensionsMap[size]) {
+            specDimensions.textContent = currentProduct.dimensionsMap[size];
+          }
+        });
+        
+        sizeContainer.appendChild(btn);
+      });
+      
+      // Auto-focus selected size
+      const activeBtn = sizeContainer.querySelector('.btn-size.active');
+      selectedSize = activeBtn.getAttribute('data-size');
+      document.getElementById('selected-size-display').textContent = selectedSize;
+      
+      // Update the Specifications List items dynamically
+      const specHeading1 = document.querySelector('#technical-spec-list li:nth-child(1) .spec-heading');
+      const specDesc1 = document.querySelector('#technical-spec-list li:nth-child(1) .spec-description');
+      const specHeading2 = document.querySelector('#technical-spec-list li:nth-child(2) .spec-heading');
+      const specDesc2 = document.querySelector('#technical-spec-list li:nth-child(2) .spec-description');
+      const specHeading4 = document.querySelector('#technical-spec-list li:nth-child(4) .spec-heading');
+      const specDesc4 = document.querySelector('#technical-spec-list li:nth-child(4) .spec-description');
+      
+      specDesc4.textContent = currentProduct.dimensionsMap[selectedSize];
+
+      if (currentProduct.id === 'chronograph') {
+        specHeading1.textContent = 'Titanium Case';
+        specDesc1.textContent = 'Grade 5 aerospace titanium alloy case, sandblasted for a velvet matte finish. Hypoallergenic and ultra-lightweight.';
+        specHeading2.textContent = 'Swiss Movement';
+        specDesc2.textContent = 'Caliber 12 self-winding mechanical movement with 42-hour power reserve, finished with Geneva stripes.';
+        specHeading4.textContent = 'Proportions';
+      } else if (currentProduct.id === 'cardholder') {
+        specHeading1.textContent = 'Saffiano Finish';
+        specDesc1.textContent = 'French saffiano leather shell offering water, scratch, and stain resistance. Elegant cross-hatch fine texture.';
+        specHeading2.textContent = 'RFID Protection';
+        specDesc2.textContent = 'Integrated electromagnetic shielding lining blocks RFID/NFC scanning to protect card credentials.';
+        specHeading4.textContent = 'Capacity';
+      } else {
+        specHeading1.textContent = 'Calfskin Shell';
+        specDesc1.textContent = 'Full-grain French calfskin tanned with organic barks to develop a rich, personal patina over time.';
+        specHeading2.textContent = 'Solid Brass';
+        specDesc2.textContent = 'Custom sand-cast solid brass hardware, manually polished and plated with a satin-matte protective finish.';
+        specHeading4.textContent = 'Dimensions';
+      }
+    }
+
+    // Set up click listeners for the Catalog Grid cards
+    const viewDetailsButtons = document.querySelectorAll('.btn-card-action');
+    viewDetailsButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const productKey = btn.getAttribute('data-product');
+        selectProduct(productKey);
+        
+        // Scroll smoothly to showcase split-view
+        document.getElementById('product-section').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Initialize with Holdall on load
+    selectProduct('holdall');
+
+    /* ==========================================================================
+       4. Shopping Cart Sidebar Operations
+       ========================================================================== */
+    const addToBagBtn = document.getElementById('btn-add-to-bag');
+    const headerBagBtn = document.getElementById('btn-header-bag');
+    const closeCartBtn = document.getElementById('btn-close-cart');
+    const cartOverlay = document.getElementById('cart-overlay');
+    const cartSidebar = document.getElementById('cart-sidebar');
+    const checkoutBtn = document.getElementById('btn-checkout');
+
+    let cartState = [];
+
+    function saveCart() {
+      localStorage.setItem('aether-cart', JSON.stringify(cartState));
+      updateBagDisplay();
+      renderCartItems();
+    }
+
+    function toggleCart(open) {
+      if (open) {
+        cartSidebar.classList.add('open');
+        cartOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      } else {
+        cartSidebar.classList.remove('open');
+        cartOverlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    headerBagBtn.addEventListener('click', () => toggleCart(true));
+    closeCartBtn.addEventListener('click', () => toggleCart(false));
+    cartOverlay.addEventListener('click', () => toggleCart(false));
+
+    function addToCart() {
+      if (addToBagBtn.classList.contains('adding')) return;
+      addToBagBtn.classList.add('adding');
+
+      setTimeout(() => {
+        addToBagBtn.classList.remove('adding');
+        addToBagBtn.classList.add('added');
+
+        // Cart state insertion
+        const existingItem = cartState.find(item => item.id === currentProduct.id && item.size === selectedSize);
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cartState.push({
+            id: currentProduct.id,
+            name: currentProduct.name,
+            price: currentProduct.price,
+            image: currentProduct.image,
+            size: selectedSize,
+            quantity: 1
+          });
+        }
+        
+        saveCart();
+
+        setTimeout(() => {
+          addToBagBtn.classList.remove('added');
+          toggleCart(true); // Open the cart view to show added item
+        }, 800);
+      }, 1000);
+    }
+
+    addToBagBtn.addEventListener('click', addToCart);
+
+    // Global Functions bound to window for inline onclick execution
+    window.updateQuantity = function(index, delta) {
+      cartState[index].quantity += delta;
+      if (cartState[index].quantity <= 0) {
+        cartState.splice(index, 1);
+      }
+      saveCart();
+    };
+
+    window.removeItem = function(index) {
+      cartState.splice(index, 1);
+      saveCart();
+    };
+
+    function updateBagDisplay() {
+      const count = cartState.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('bag-count').textContent = count;
+      document.getElementById('cart-total-count').textContent = count;
+
+      const bagEl = document.getElementById('bag-count');
+      bagEl.classList.add('pop');
+      setTimeout(() => bagEl.classList.remove('pop'), 300);
+    }
+
+    function renderCartItems() {
+      const container = document.getElementById('cart-items-container');
+      container.innerHTML = '';
+
+      if (cartState.length === 0) {
+        container.innerHTML = `<div class="empty-cart-message">Your shopping bag is empty.</div>`;
+        document.getElementById('cart-subtotal-price').textContent = '$0.00';
+        return;
+      }
+
+      let subtotal = 0;
+      cartState.forEach((item, index) => {
+        subtotal += item.price * item.quantity;
+        
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML = `
+          <div class="cart-item-image-wrapper">
+            <img src="${item.image}" alt="${item.name}">
+          </div>
+          <div class="cart-item-info">
+            <span class="cart-item-name">${item.name}</span>
+            <span class="cart-item-size">Size: ${item.size}</span>
+            <div class="cart-item-controls">
+              <div class="qty-adjuster">
+                <button type="button" class="btn-qty-minus" onclick="updateQuantity(${index}, -1)" aria-label="Decrease quantity">-</button>
+                <span class="qty-val">${item.quantity}</span>
+                <button type="button" class="btn-qty-plus" onclick="updateQuantity(${index}, 1)" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" class="btn-remove-item" onclick="removeItem(${index})" aria-label="Remove item">Remove</button>
+            </div>
+          </div>
+          <span class="cart-item-price">$${(item.price * item.quantity).toLocaleString()}</span>
+        `;
+        container.appendChild(row);
+      });
+
+      document.getElementById('cart-subtotal-price').textContent = `$${subtotal.toLocaleString()}`;
+    }
+
+    checkoutBtn.addEventListener('click', () => {
+      if (cartState.length === 0) return;
+      alert('Checkout simulation completed. Thank you for choosing AÉTHER.');
+      cartState = [];
+      saveCart();
+      toggleCart(false);
+    });
+
+    // Initial cart load
+    const cached = localStorage.getItem('aether-cart');
+    if (cached) {
+      cartState = JSON.parse(cached);
+      updateBagDisplay();
+      renderCartItems();
+    }
+  </script>
+</body>
+</html>
